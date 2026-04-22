@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Teja Nuni - Software Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Stone & Teal Minimalism -->
+    <!-- Application Structure Plan: The portfolio is structured as a continuous, smooth-scrolling narrative. It begins with a high-impact Hero section establishing identity, flows into an About section detailing professional philosophy, and then uses an interactive 'Skills Dashboard' (Chart.js radar chart) to visually break down technical proficiencies instead of a boring list. Experience and Projects follow in structured, easy-to-scan card formats. This linear but interactive flow is designed to keep recruiters engaged while allowing quick access to key information via the sticky navigation. -->
+    <!-- Visualization & Content Choices: Resume Skills -> Goal: Organize & Compare -> Viz: Chart.js Radar Chart -> Interaction: Hover tooltips and category highlighting -> Justification: A radar chart effectively communicates the balance of a 'Full-Stack' engineer across frontend, backend, cloud, and AI domains, making it visually engaging. -> Library/Method: Chart.js (Canvas). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9;
+            color: #1c1917;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .font-mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background-color: #0f766e;
+            border-radius: 50%;
+            position: absolute;
+            left: -8px;
+            top: 24px;
+            box-shadow: 0 0 0 4px #fafaf9;
+        }
+
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-nav {
+            background-color: rgba(250, 250, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hero-title {
+            letter-spacing: -0.05em;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <nav class="glass-nav fixed w-full z-50 top-0 border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-bold font-mono tracking-tighter text-teal-800 hover:text-teal-600 transition-colors">KTN.</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <a href="#about" class="text-stone-600 hover:text-teal-700 transition-colors">About</a>
+                <a href="#skills" class="text-stone-600 hover:text-teal-700 transition-colors">Skills</a>
+                <a href="#experience" class="text-stone-600 hover:text-teal-700 transition-colors">Experience</a>
+                <a href="#projects" class="text-stone-600 hover:text-teal-700 transition-colors">Projects</a>
+                <a href="#contact" class="text-stone-600 hover:text-teal-700 transition-colors">Contact</a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-2xl text-stone-800 focus:outline-none">☰</button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-stone-50 border-b border-stone-200 px-6 py-4 flex flex-col space-y-4 text-sm font-medium">
+            <a href="#about" class="mobile-link text-stone-600">About</a>
+            <a href="#skills" class="mobile-link text-stone-600">Skills</a>
+            <a href="#experience" class="mobile-link text-stone-600">Experience</a>
+            <a href="#projects" class="mobile-link text-stone-600">Projects</a>
+            <a href="#contact" class="mobile-link text-stone-600">Contact</a>
+        </div>
+    </nav>
+
+    <header id="hero" class="min-h-screen flex items-center justify-center pt-20 px-6 relative">
+        <div class="max-w-5xl w-full text-center animate-on-scroll is-visible">
+            <p class="text-teal-700 font-mono mb-4 tracking-widest uppercase text-sm">Hello, I am</p>
+            <h1 class="text-5xl md:text-8xl font-bold text-stone-900 mb-6 leading-none hero-title">Krishna Teja Nuni</h1>
+            <h2 class="text-2xl md:text-4xl text-stone-500 mb-8 font-light max-w-4xl mx-auto">
+                Software Engineer building intelligent,<br class="hidden md:block"> full-stack workflows.
+            </h2>
+            <p class="text-lg text-stone-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Specializing in React, Node.js, Python, and AWS. I transform complex, document-heavy processes into seamless digital experiences powered by modern LLM integrations.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="bg-teal-700 text-white px-8 py-3 rounded-md font-medium hover:bg-teal-800 transition-colors w-full sm:w-auto">Get in Touch</a>
+                <a href="#projects" class="bg-stone-200 text-stone-800 px-8 py-3 rounded-md font-medium hover:bg-stone-300 transition-colors w-full sm:w-auto">View Projects</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 px-6 bg-white border-y border-stone-100">
+        <div class="max-w-6xl mx-auto animate-on-scroll">
+            <div class="flex flex-col md:flex-row gap-16 items-start">
+                <div class="md:w-1/3">
+                    <h2 class="text-3xl font-bold mb-4 font-mono">01. About Me</h2>
+                    <div class="w-12 h-1 bg-teal-600 mb-8"></div>
+                    <p class="text-stone-500 text-sm leading-loose">
+                        Kansas City, MO <br>
+                        krishnateja.nuni@gmail.com <br>
+                        +1 913-207-1025
+                    </p>
+                </div>
+                <div class="md:w-2/3">
+                    <p class="text-xl text-stone-800 leading-relaxed mb-6">
+                        I am a software engineer with 3+ years of experience shipping full-stack products. I thrive on collaborating with customers to find real problems and architecting solutions that scale.
+                    </p>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        I specialize in document-heavy workflows and regulated compliance data. My recent work involves building LLM-powered retrieval systems that automate complex query resolutions. I believe in owning work end-to-end—from the first customer interview through infrastructure deployment and production monitoring.
+                    </p>
+                    
+                    <div class="mt-12 bg-stone-50 p-6 rounded-lg border border-stone-100 flex items-center gap-6">
+                        <div class="text-4xl">🎓</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800">Master of Science, Computer Science</h4>
+                            <p class="text-stone-600">University of Missouri - Kansas City (May 2025)</p>
+                            <p class="text-sm text-stone-500 mt-1 font-mono">GPA: 3.43 | Distributed Systems, Algorithms, Cloud Computing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6 bg-stone-50">
+        <div class="max-w-6xl mx-auto animate-on-scroll">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 font-mono">02. Technical Arsenal</h2>
+                <div class="w-12 h-1 bg-teal-600 mx-auto mb-6"></div>
+                <p class="text-stone-600 max-w-2xl mx-auto">A data-driven breakdown of my expertise across the engineering stack.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="w-full lg:w-1/2">
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-md font-bold text-stone-800 mb-3 flex items-center gap-2"><span>💻</span> Full-Stack</h3>
+                            <ul class="text-stone-600 text-sm space-y-2">
+                                <li>TypeScript / React</li>
+                                <li>Node.js / Python</li>
+                                <li>GraphQL / PostgreSQL</li>
+                                <li>Hasura / REST APIs</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-md font-bold text-stone-800 mb-3 flex items-center gap-2"><span>🧠</span> AI & LLMs</h3>
+                            <ul class="text-stone-600 text-sm space-y-2">
+                                <li>Anthropic API Integration</li>
+                                <li>RAG (Retrieval Augmented Gen)</li>
+                                <li>Document Extraction</li>
+                                <li>Claude Code</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-md font-bold text-stone-800 mb-3 flex items-center gap-2"><span>☁️</span> Cloud & DevOps</h3>
+                            <ul class="text-stone-600 text-sm space-y-2">
+                                <li>AWS / Terraform</li>
+                                <li>Docker / Kubernetes</li>
+                                <li>GitHub Actions / CI/CD</li>
+                                <li>Datadog Monitoring</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-md font-bold text-stone-800 mb-3 flex items-center gap-2"><span>🏛️</span> Domain</h3>
+                            <ul class="text-stone-600 text-sm space-y-2">
+                                <li>Compliance Data (SOC 2)</li>
+                                <li>Audit Trails & Logging</li>
+                                <li>Document Ingestion</li>
+                                <li>Regulated Workflows</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto animate-on-scroll">
+            <h2 class="text-3xl font-bold mb-4 font-mono">03. Career Timeline</h2>
+            <div class="w-12 h-1 bg-teal-600 mb-16"></div>
+
+            <div class="relative border-l-2 border-stone-200 pl-8 ml-4 space-y-12">
+                
+                <!-- MCPL -->
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <div class="hover-card bg-stone-50 border border-stone-100 rounded-lg p-8">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-stone-900">Software Engineer</h3>
+                                <h4 class="text-teal-700 font-medium">Mid-Continent Public Library</h4>
+                            </div>
+                            <div class="mt-2 sm:mt-0 text-xs font-mono bg-stone-200 text-stone-700 px-3 py-1 rounded">
+                                Jul 2025 - Present
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-stone-600 text-sm leading-relaxed">
+                            <li class="flex items-start"><span class="text-teal-600 mr-2">▸</span><span>Building full-stack solutions with React, Node.js, and GraphQL serving 840,000+ members.</span></li>
+                            <li class="flex items-start"><span class="text-teal-600 mr-2">▸</span><span>Architected an LLM retrieval system (Anthropic API/RAG) resolving 35% of patron queries autonomously.</span></li>
+                            <li class="flex items-start"><span class="text-teal-600 mr-2">▸</span><span>Cut average system latency by 30% through optimized document processing pipelines.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Travelers -->
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <div class="hover-card bg-stone-50 border border-stone-100 rounded-lg p-8">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-stone-900">Software Engineer</h3>
+                                <h4 class="text-teal-700 font-medium">Travelers Insurance</h4>
+                            </div>
+                            <div class="mt-2 sm:mt-0 text-xs font-mono bg-stone-200 text-stone-700 px-3 py-1 rounded">
+                                Jul 2021 - Jul 2023
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-stone-600 text-sm leading-relaxed">
+                            <li class="flex items-start"><span class="text-teal-600 mr-2">▸</span><span>Built document-heavy workflows for claims and compliance, processing 50k records/month.</span></li>
+                            <li class="flex items-start"><span class="text-teal-600 mr-2">▸</span><span>Implemented LLM-powered document extraction with confidence thresholds and human review fallback.</span></li>
+                            <li class="flex items-start"><span class="text-teal-600 mr-2">▸</span><span>Owned features end-to-end, resulting in a 22% reduction in claims processing time.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cognizant -->
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <div class="hover-card bg-stone-50 border border-stone-100 rounded-lg p-8">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-stone-900">Software Engineer Intern</h3>
+                                <h4 class="text-teal-700 font-medium">Cognizant</h4>
+                            </div>
+                            <div class="mt-2 sm:mt-0 text-xs font-mono bg-stone-200 text-stone-700 px-3 py-1 rounded">
+                                Dec 2020 - Jun 2021
+                            </div>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Caught and fixed a critical data inconsistency in compliance records, shipping a regression test suite that prevented downstream corruption. Built enterprise React frontends and Node.js APIs.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-6 bg-stone-50 border-t border-stone-200">
+        <div class="max-w-6xl mx-auto animate-on-scroll">
+            <h2 class="text-3xl font-bold mb-4 font-mono">04. Featured Work</h2>
+            <div class="w-12 h-1 bg-teal-600 mb-16"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="hover-card bg-white rounded-xl overflow-hidden border border-stone-200 flex flex-col h-full">
+                    <div class="p-8 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="text-3xl">📄</div>
+                            <span class="text-xs font-mono bg-teal-100 text-teal-800 px-2 py-1 rounded">AI/ML</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-stone-900 mb-3">LLM-Powered Document Retrieval</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Architected an end-to-end RAG system for high-volume document search. Ingested catalog records via Python, stored metadata in PostgreSQL, and used Anthropic's Claude to provide conversational answers to patrons.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs font-mono text-stone-500">Python</span>
+                            <span class="text-xs font-mono text-stone-500">Anthropic API</span>
+                            <span class="text-xs font-mono text-stone-500">AWS</span>
+                            <span class="text-xs font-mono text-stone-500">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hover-card bg-white rounded-xl overflow-hidden border border-stone-200 flex flex-col h-full">
+                    <div class="p-8 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="text-3xl">🛡️</div>
+                            <span class="text-xs font-mono bg-teal-100 text-teal-800 px-2 py-1 rounded">DevOps</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-stone-900 mb-3">Compliance Data Infrastructure</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            Developed automated audit logging and SOC 2-compliant data access controls for insurance claims processing. Used Terraform to manage AWS resources and Datadog for production observability.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs font-mono text-stone-500">Terraform</span>
+                            <span class="text-xs font-mono text-stone-500">Docker</span>
+                            <span class="text-xs font-mono text-stone-500">Kubernetes</span>
+                            <span class="text-xs font-mono text-stone-500">CI/CD</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto text-center animate-on-scroll">
+            <h2 class="text-4xl font-bold mb-6">Get In Touch</h2>
+            <p class="text-stone-600 mb-10 max-w-xl mx-auto">
+                I'm always open to discussing new projects, technical challenges, or opportunities in the full-stack and AI space.
+            </p>
+            
+            <a href="mailto:krishnateja.nuni@gmail.com" class="inline-block bg-teal-700 text-white hover:bg-teal-800 px-10 py-4 rounded-md font-bold transition-colors mb-12 shadow-lg shadow-teal-700/20">
+                Email Me
+            </a>
+
+            <div class="flex justify-center gap-8 text-sm font-mono text-stone-500">
+                <span>913-207-1025</span>
+                <span class="text-stone-300">|</span>
+                <span>Kansas City, MO</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-stone-50 py-8 text-center border-t border-stone-200">
+        <p class="text-stone-400 text-sm font-mono">
+            Krishna Teja Nuni &copy; 2026. Built for clarity and performance.
+        </p>
+    </footer>
+
+    <script>
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            
+            const skillsData = {
+                labels: ['Frontend', 'Backend', 'DevOps', 'AI/LLM', 'Security'],
+                datasets: [{
+                    label: 'Expertise',
+                    data: [85, 95, 80, 90, 85],
+                    backgroundColor: 'rgba(15, 118, 110, 0.1)',
+                    borderColor: 'rgba(15, 118, 110, 1)',
+                    pointBackgroundColor: 'rgba(15, 118, 110, 1)',
+                    borderWidth: 2,
+                    pointRadius: 4
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'radar',
+                data: skillsData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { display: false },
+                            pointLabels: {
+                                font: { family: "'Space Mono', monospace", size: 12 },
+                                color: '#44403c'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
